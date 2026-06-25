@@ -2,6 +2,36 @@
 
 This file preserves task and push history for future AI handoff.
 
+## 2026-06-25 00:00 Asia/Shanghai - Upgrade bundled OpenClaw runtime to v2026.6.10
+
+- User request:
+  - 联网搜索最新版本。准备升级推送
+  - 用户提供新的发布 token 后继续推送
+- Ground truth checked:
+  - official GitHub release page marks `v2026.6.10` as `Latest`
+  - release URL: `https://github.com/openclaw/openclaw/releases/tag/v2026.6.10`
+  - npm registry package availability cross-check: `https://registry.npmjs.org/openclaw/2026.6.10`
+  - registry confirmed `version: 2026.6.10` and `engines.node: >=22.19.0`
+- Release-note impact reviewed:
+  - Node.js minimum remains compatible with the existing `node:24-bookworm-slim` runtime image
+  - upstream adds automatic fast mode for short talks, model routing/failover improvements, safer session/channel state, trusted-policy preservation, and provider plugin onboarding fixes
+  - this add-on keeps the standard HAOS subdirectory repository layout under `openclaw_assistant_rust/`
+  - this add-on keeps the foreground `openclaw gateway run` supervisor model and local readiness/HTTPS proxy path
+- Outcome:
+  - bumped Docker build arg `OPENCLAW_VERSION` from `2026.5.18` to `2026.6.10`
+  - bumped add-on version from `2026.05.20.1` to `2026.06.25.1`
+  - added a `CHANGELOG.md` entry and recorded this handoff note
+  - expanded `.gitignore` so nested `openclaw_assistant_rust/target/` test output stays ignored after the standard HAOS subdirectory layout move
+- Files changed:
+  - `.gitignore`
+  - `openclaw_assistant_rust/Dockerfile`
+  - `openclaw_assistant_rust/config.yaml`
+  - `openclaw_assistant_rust/CHANGELOG.md`
+  - `docs/MAINTAINER_CONTEXT.md`
+  - `docs/OPERATION_LOG.md`
+- Validation:
+  - `cargo test --workspace` — 20 passed, 0 failed
+
 ## 2026-05-20 14:20 Asia/Shanghai - Move add-on into standard HAOS repository subdirectory
 
 - User request:

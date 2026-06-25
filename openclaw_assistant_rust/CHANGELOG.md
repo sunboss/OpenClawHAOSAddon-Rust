@@ -1,3 +1,10 @@
+## 2026.06.25.1
+
+- Runtime: upgrade the bundled OpenClaw npm runtime from `2026.5.18` to the official latest GitHub release `2026.6.10`
+- Compatibility: keep the image on Node 24, which satisfies OpenClaw 2026.6.10's `>=22.19.0` Node engine requirement
+- Context: upstream 2026.6.10 adds automatic fast mode for short talks, stronger model routing/failover, safer session/channel state, trusted-policy preservation, and provider plugin onboarding fixes
+- Validation: `cargo test --workspace`
+
 ## 2026.05.20.1
 
 - Repository: move the Home Assistant add-on into the standard `openclaw_assistant_rust/` subdirectory so Supervisor scans a canonical add-on layout instead of a root-level `config.yaml`
