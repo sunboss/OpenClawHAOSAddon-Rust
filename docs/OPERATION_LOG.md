@@ -28,6 +28,8 @@ This file preserves task and push history for future AI handoff.
   - `docs/OPERATION_LOG.md`
 - Validation:
   - `cargo test --workspace` — 20 passed, 0 failed
+  - GitHub Actions `Build and Push GHCR Image` run `31137832101` completed successfully for commit `b46f5d56dceb32f8cb000e215425eae1572428ee`
+  - GHCR `ghcr.io/sunboss/openclawhaosaddon-rust:2026.08.07.1` and `:latest` resolve to multi-arch manifest digest `sha256:c61545a98eb4f954ad37e4b6f5794384f371413afaf202e1e7c54827676bd333` with `linux/amd64` and `linux/arm64`
 
 ## 2026-06-25 00:00 Asia/Shanghai - Upgrade bundled OpenClaw runtime to v2026.6.10
 
