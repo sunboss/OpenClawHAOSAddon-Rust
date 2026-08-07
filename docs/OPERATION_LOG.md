@@ -2,6 +2,33 @@
 
 This file preserves task and push history for future AI handoff.
 
+## 2026-08-07 00:00 Asia/Shanghai - Upgrade bundled OpenClaw runtime to v2026.7.1-2
+
+- User request:
+  - 联网搜索最新版本。准备升级推送
+- Ground truth checked:
+  - official GitHub release page marks `v2026.7.1-2` as `Latest`
+  - release URL: `https://github.com/openclaw/openclaw/releases/tag/v2026.7.1-2`
+  - npm registry package availability cross-check: `https://registry.npmjs.org/openclaw/latest`
+  - registry confirmed `version: 2026.7.1-2` and `engines.node: >=22.22.3 <23 || >=24.15.0 <25 || >=25.9.0`
+- Release-note impact reviewed:
+  - upstream fix is focused on official plugin install/update handling for singleton-array npm metadata returned by newer npm clients
+  - this add-on does not wrap npm plugin metadata directly, so no Rust code change is required for that upstream fix
+  - Node.js engine is stricter than 2026.6.10; the image stays on `node:24-bookworm-slim` and adds a build-time Node version guard so GHCR fails early if the base tag ever resolves below Node 24.15
+  - this add-on keeps the standard HAOS subdirectory repository layout under `openclaw_assistant_rust/`
+- Outcome:
+  - bumped Docker build arg `OPENCLAW_VERSION` from `2026.6.10` to `2026.7.1-2`
+  - bumped add-on version from `2026.06.25.1` to `2026.08.07.1`
+  - added a `CHANGELOG.md` entry and recorded the official release source in `docs/MAINTAINER_CONTEXT.md`
+- Files changed:
+  - `openclaw_assistant_rust/Dockerfile`
+  - `openclaw_assistant_rust/config.yaml`
+  - `openclaw_assistant_rust/CHANGELOG.md`
+  - `docs/MAINTAINER_CONTEXT.md`
+  - `docs/OPERATION_LOG.md`
+- Validation:
+  - `cargo test --workspace` — 20 passed, 0 failed
+
 ## 2026-06-25 00:00 Asia/Shanghai - Upgrade bundled OpenClaw runtime to v2026.6.10
 
 - User request:

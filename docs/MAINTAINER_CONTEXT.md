@@ -46,6 +46,8 @@ Read it before changing UI, runtime, release flow, or the HAOS integration layer
   - `https://github.com/openclaw/openclaw/releases/tag/v2026.5.18`
 - For the 2026-06-25 upgrade, the official latest release was:
   - `https://github.com/openclaw/openclaw/releases/tag/v2026.6.10`
+- For the 2026-08-07 upgrade, the official latest release was:
+  - `https://github.com/openclaw/openclaw/releases/tag/v2026.7.1-2`
 
 ## Current runtime architecture
 

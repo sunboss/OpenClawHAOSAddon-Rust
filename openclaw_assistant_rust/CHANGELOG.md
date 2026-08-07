@@ -1,3 +1,10 @@
+## 2026.08.07.1
+
+- Runtime: upgrade the bundled OpenClaw npm runtime from `2026.6.10` to the official latest GitHub release `2026.7.1-2`
+- Compatibility: keep the image on Node 24 and add a build-time guard for OpenClaw 2026.7.1-2's stricter Node engine requirement: `>=22.22.3 <23 || >=24.15.0 <25 || >=25.9.0`
+- Context: upstream 2026.7.1-2 fixes official plugin install/update handling for singleton-array npm metadata returned by newer npm clients
+- Validation: `cargo test --workspace`
+
 ## 2026.06.25.1
 
 - Runtime: upgrade the bundled OpenClaw npm runtime from `2026.5.18` to the official latest GitHub release `2026.6.10`

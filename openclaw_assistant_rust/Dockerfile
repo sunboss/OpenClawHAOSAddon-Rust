@@ -8,7 +8,7 @@ RUN cargo build --release --workspace
 FROM node:24-bookworm-slim
 
 ARG TARGETARCH
-ARG OPENCLAW_VERSION=2026.6.10
+ARG OPENCLAW_VERSION=2026.7.1-2
 ARG TTYD_VERSION=1.7.7
 ARG OPENCLAW_IMAGE_APT_PACKAGES=""
 ARG OPENCLAW_DOCKER_APT_PACKAGES=""
@@ -65,6 +65,7 @@ RUN set -eux; \
     chmod +x /usr/local/bin/ttyd
 
 RUN npm config set fund false && npm config set audit false \
+    && node -e 'const [M,m,p]=process.versions.node.split(".").map(Number); const ok=(M===24&&m>=15)||(M===25&&m>=9)||(M===22&&m>=22); if(!ok){throw new Error(`OpenClaw ${process.env.npm_config_openclaw_version || "runtime"} requires Node >=22.22.3 <23 || >=24.15.0 <25 || >=25.9.0; found ${process.versions.node}`)}' \
     && npm install -g mcporter openclaw@${OPENCLAW_VERSION}
 
 # Pre-install all openclaw bundled plugin deps into openclaw's own node_modules so that
