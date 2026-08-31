@@ -18,6 +18,13 @@ This file preserves task and push history for future AI handoff.
   - the add-on already supports opt-in `openclaw doctor --fix` at startup through `run_doctor_on_start`; no automatic config rewrite was enabled
   - Node 24 remains compatible and the existing build-time engine guard remains in place
   - external plugin SDK import deprecations are documented at `https://docs.openclaw.ai/plugins/sdk-migration`; this repository's Rust crates do not import the OpenClaw SDK
+- Home Assistant compatibility checked:
+  - Home Assistant Core `2026.8.3`: `https://github.com/home-assistant/core/releases/tag/2026.8.3`
+  - Supervisor `2026.08.0`: `https://github.com/home-assistant/supervisor/releases/tag/2026.08.0`
+  - Home Assistant OS `18.2`: `https://github.com/home-assistant/operating-system/releases/tag/18.2`
+  - stable channel metadata: `https://version.home-assistant.io/stable.json`
+  - HAOS 18.2 is compatible with the add-on's `amd64`/`aarch64` targets, ingress, host networking, and standard subdirectory layout
+  - HAOS 18.x Docker/containerd changes do not remove any feature used by this add-on; the multi-arch manifest check remains required
 - Outcome:
   - bumped Docker build arg `OPENCLAW_VERSION` to `2026.8.1`
   - bumped add-on version to `2026.08.31.1`
@@ -31,6 +38,8 @@ This file preserves task and push history for future AI handoff.
   - `cargo fmt --all -- --check && cargo test --workspace` — 20 passed, 0 failed
   - first GitHub Actions build run `33400238161` failed in both architecture jobs during the bundled plugin dependency preinstall: npm `ERESOLVE` due to `@mistralai/mistralai@2.6.4` optional peer `@opentelemetry/exporter-trace-otlp-http@^0.220.0` conflicting with the image's existing `0.214.x` OpenTelemetry set
   - corrective action: add npm `--legacy-peer-deps` only to the preinstall step; the upstream OpenClaw installation remains strict and unchanged
+  - corrective GitHub Actions build run `33400758210` — meta, linux/amd64, linux/arm64, and manifest all passed
+  - GHCR `ghcr.io/sunboss/openclawhaosaddon-rust:2026.08.31.1` and `:latest` resolve to multi-arch manifest digest `sha256:43ad79153bbe855fe38a65b1a42d27a17454cb66da5e0b285d9a04af9e809d4a`
 
 ## 2026-08-07 00:00 Asia/Shanghai - Upgrade bundled OpenClaw runtime to v2026.7.1-2
 

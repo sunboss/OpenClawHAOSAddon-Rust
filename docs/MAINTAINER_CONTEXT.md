@@ -54,6 +54,19 @@ Read it before changing UI, runtime, release flow, or the HAOS integration layer
   - `https://docs.openclaw.ai/releases/2026.8.1`
   - `https://docs.openclaw.ai/plugins/sdk-migration`
 
+## Home Assistant compatibility lookup
+
+- Check current platform versions from the official sources before HAOS release work:
+  - `https://www.home-assistant.io/changelogs/`
+  - `https://version.home-assistant.io/stable.json`
+  - `https://github.com/home-assistant/operating-system/releases/latest`
+  - `https://github.com/home-assistant/supervisor/releases/latest`
+- On 2026-08-31, the checked stable versions were Home Assistant Core `2026.8.3`,
+  Supervisor `2026.08.0`, and Home Assistant OS `18.2`.
+- This add-on targets `amd64` and `aarch64`, uses the standard subdirectory add-on
+  layout, HA ingress, `host_network`, and a multi-arch GHCR manifest. These remain
+  compatible with the checked HAOS release; verify the manifest after every push.
+
 ## Current runtime architecture
 
 - Home Assistant repository layout:
