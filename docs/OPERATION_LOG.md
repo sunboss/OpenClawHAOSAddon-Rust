@@ -2,6 +2,34 @@
 
 This file preserves task and push history for future AI handoff.
 
+## 2026-08-31 00:00 Asia/Shanghai - Upgrade bundled OpenClaw runtime to v2026.8.1
+
+- User request:
+  - 联网升级最新版本
+- Ground truth checked:
+  - official GitHub release API and release page identify `v2026.8.1` as the latest stable release
+  - release URL: `https://github.com/openclaw/openclaw/releases/tag/v2026.8.1`
+  - official release notes: `https://docs.openclaw.ai/releases/2026.8.1`
+  - npm registry cross-check: `https://registry.npmjs.org/openclaw/latest`
+  - registry confirmed `version: 2026.8.1` and `engines.node: >=22.22.3 <23 || >=24.15.0 <25 || >=25.9.0`
+- Release-note impact reviewed:
+  - OpenProse bundled plugin and `/prose` command removal is a breaking migration; the official path is `openclaw doctor --fix`
+  - `codex/*` and `openai-codex/*` model references/routes require the same doctor migration to `openai/*`
+  - the add-on already supports opt-in `openclaw doctor --fix` at startup through `run_doctor_on_start`; no automatic config rewrite was enabled
+  - Node 24 remains compatible and the existing build-time engine guard remains in place
+  - external plugin SDK import deprecations are documented at `https://docs.openclaw.ai/plugins/sdk-migration`; this repository's Rust crates do not import the OpenClaw SDK
+- Outcome:
+  - bumped Docker build arg `OPENCLAW_VERSION` to `2026.8.1`
+  - bumped add-on version to `2026.08.31.1`
+  - updated the durable upstream source index and changelog
+- Files changed:
+  - `openclaw_assistant_rust/Dockerfile`
+  - `openclaw_assistant_rust/config.yaml`
+  - `openclaw_assistant_rust/CHANGELOG.md`
+  - `docs/MAINTAINER_CONTEXT.md`
+- Validation:
+  - pending local tests and GitHub Actions image build
+
 ## 2026-08-07 00:00 Asia/Shanghai - Upgrade bundled OpenClaw runtime to v2026.7.1-2
 
 - User request:

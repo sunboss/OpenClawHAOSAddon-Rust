@@ -1,3 +1,11 @@
+## 2026.08.31.1
+
+- Runtime: upgrade the bundled OpenClaw npm runtime from `2026.7.1-2` to the official latest stable release `2026.8.1`
+- Compatibility: keep the image on Node 24 and retain the build-time guard for OpenClaw's supported Node ranges
+- Migration: document the upstream breaking migrations for OpenProse and `codex/*` / `openai-codex/*` routes; existing installations can run the add-on's `openclaw doctor --fix` startup path by enabling `run_doctor_on_start`
+- Upstream: record the official release notes and SDK migration guide as the authoritative references for future maintenance
+- Validation: `cargo test --workspace`
+
 ## 2026.08.07.1
 
 - Runtime: upgrade the bundled OpenClaw npm runtime from `2026.6.10` to the official latest GitHub release `2026.7.1-2`
