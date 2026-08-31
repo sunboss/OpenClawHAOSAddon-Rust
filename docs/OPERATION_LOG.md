@@ -28,7 +28,9 @@ This file preserves task and push history for future AI handoff.
   - `openclaw_assistant_rust/CHANGELOG.md`
   - `docs/MAINTAINER_CONTEXT.md`
 - Validation:
-  - pending local tests and GitHub Actions image build
+  - `cargo fmt --all -- --check && cargo test --workspace` — 20 passed, 0 failed
+  - first GitHub Actions build run `33400238161` failed in both architecture jobs during the bundled plugin dependency preinstall: npm `ERESOLVE` due to `@mistralai/mistralai@2.6.4` optional peer `@opentelemetry/exporter-trace-otlp-http@^0.220.0` conflicting with the image's existing `0.214.x` OpenTelemetry set
+  - corrective action: add npm `--legacy-peer-deps` only to the preinstall step; the upstream OpenClaw installation remains strict and unchanged
 
 ## 2026-08-07 00:00 Asia/Shanghai - Upgrade bundled OpenClaw runtime to v2026.7.1-2
 

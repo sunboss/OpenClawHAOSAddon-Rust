@@ -74,7 +74,7 @@ RUN npm config set fund false && npm config set audit false \
 # jiti lazy-loads these at runtime so missing native addons degrade gracefully.
 # Source: `openclaw doctor` "Bundled plugin runtime deps are missing" output (v2026.4.8).
 RUN cd /usr/local/lib/node_modules/openclaw \
-    && npm install --no-save --ignore-scripts \
+    && npm install --no-save --ignore-scripts --legacy-peer-deps \
       "@aws-sdk/client-s3@3.1024.0" \
       "@aws-sdk/s3-request-presigner@3.1024.0" \
       "@aws/bedrock-token-generator@^1.1.0" \
